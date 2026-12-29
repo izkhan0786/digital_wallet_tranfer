@@ -1,11 +1,16 @@
 <?php
 
+$frontendOrigins = array_values(array_filter(array_map(
+    'trim',
+    explode(',', (string) env('FRONTEND_URL', 'http://localhost:5173,http://127.0.0.1:5173'))
+)));
+
 return [
     'paths' => ['api/*'],
 
     'allowed_methods' => ['GET', 'POST', 'PATCH', 'OPTIONS'],
 
-    'allowed_origins' => [env('FRONTEND_URL', 'http://localhost:5173')],
+    'allowed_origins' => $frontendOrigins,
 
     'allowed_origins_patterns' => [],
 

@@ -36,6 +36,7 @@ export default function App() {
 
   const [beneficiaryId, setBeneficiaryId] = useState<string>('');
   const [amount, setAmount] = useState('');
+  const [pendingIdempotencyKey, setPendingIdempotencyKey] = useState<string | null>(null);
   const [sendLoading, setSendLoading] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [sendSuccess, setSendSuccess] = useState<string | null>(null);
@@ -152,13 +153,17 @@ export default function App() {
     setSendSuccess(null);
 
     try {
-      const idempotencyKey = crypto.randomUUID();
+      const idempotencyKey = pendingIdempotencyKey ?? crypto.randomUUID();
+      if (!pendingIdempotencyKey) {
+        setPendingIdempotencyKey(idempotencyKey);
+      }
       const created = await createTransfer(
         token,
         { beneficiary_user_id: Number(beneficiaryId), amount },
         idempotencyKey
       );
       setAmount('');
+      setPendingIdempotencyKey(null);
       setSendSuccess(
         created.status === 'pending'
           ? `Transfer #${created.id} for PKR ${created.amount} is pending admin approval (funds held).`
@@ -299,7 +304,10 @@ export default function App() {
                   Beneficiary
                   <select
                     value={beneficiaryId}
-                    onChange={(e) => setBeneficiaryId(e.target.value)}
+                    onChange={(e) => {
+                      setBeneficiaryId(e.target.value);
+                      setPendingIdempotencyKey(null);
+                    }}
                     required
                   >
                     {wallet?.beneficiaries.map((b) => (
@@ -316,7 +324,10 @@ export default function App() {
                     step="0.01"
                     min="1"
                     value={amount}
-                    onChange={(e) => setAmount(e.target.value)}
+                    onChange={(e) => {
+                      setAmount(e.target.value);
+                      setPendingIdempotencyKey(null);
+                    }}
                     placeholder="e.g. 5000"
                     required
                   />

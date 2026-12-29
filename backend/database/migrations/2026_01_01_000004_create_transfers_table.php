@@ -24,6 +24,7 @@ return new class extends Migration
 
             $table->unique(['sender_id', 'idempotency_key']);
             $table->index(['sender_id', 'status', 'created_at']);
+            $table->index(['receiver_id', 'status', 'created_at']);
             $table->index(['sender_id', 'created_at']);
             $table->index(['status', 'expires_at']);
         });

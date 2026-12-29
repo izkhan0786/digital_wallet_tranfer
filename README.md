@@ -33,7 +33,7 @@ A digital wallet transfer system built with **Laravel 13**, **React (TypeScript 
 - `wallets` `CHECK (balance >= 0)` & `CHECK (held_balance >= 0)`: Database-level safety net preventing negative balances even under bugs.
 - `beneficiaries` UNIQUE `(user_id, beneficiary_user_id)` & `CHECK (user_id <> beneficiary_user_id)`: Prevents duplicate beneficiaries and self-beneficiary entries.
 - `transfers` UNIQUE `(sender_id, idempotency_key)`: Guarantees idempotent transfer creation (bonus task) while allowing multiple `NULL` keys in PostgreSQL.
-- `transfers` INDEX `(sender_id, status, created_at)`: Optimizes `GET /api/transfers` with status filtering and pagination.
+- `transfers` INDEX `(sender_id, status, created_at)` & `(receiver_id, status, created_at)`: Optimizes `GET /api/transfers` with status filtering and pagination for both outgoing and incoming transfers.
 - `transfers` INDEX `(sender_id, created_at)`: Optimizes daily transfer limit aggregation.
 - `transfers` INDEX `(status, expires_at)`: Optimizes the `transfers:expire-pending` scheduled command.
 - `transfers` `CHECK (amount > 0)` & `CHECK (sender_id <> receiver_id)`: Enforces positive amounts and prevents self-transfers at the DB level.

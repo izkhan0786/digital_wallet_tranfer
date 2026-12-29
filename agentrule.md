@@ -1,7 +1,7 @@
 # AI Coding Rules — Digital Wallet Transfers
 
 ## Tech Stack
-- **Backend:** Laravel 13 (PHP 8.4), PostgreSQL, JWT Auth (`tymon/jwt-auth` or `php-open-source-saver/jwt-auth`)
+- **Backend:** Laravel 13 (PHP 8.4), PostgreSQL, JWT Auth (`firebase/php-jwt`)
 - **Frontend:** React 19 + TypeScript (Vite)
 - **Database:** PostgreSQL (using `DECIMAL(15,2)` for monetary amounts, row-level locking via `lockForUpdate()`)
 
